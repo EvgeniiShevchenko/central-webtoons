@@ -1,0 +1,26 @@
+{
+  "slug": "anton-vaibkoder",
+  "title": "Вайбкодер Антон",
+  "description": "Зазвичай Антон спокійний і привітний. Але досить одного зайвого йогурту в чеку, щоб звичайний похід у магазин перетворився на лекцію про ШІ.",
+  "cover": "/images/webtoons/anton-vaibkoder/banner.webp",
+  "banner": "/images/webtoons/anton-vaibkoder/banner.webp",
+  "author": "MrGazda",
+  "status": "ongoing",
+  "ageRating": "16+",
+  "genres": [
+    "Комедія",
+    "Сатира",
+    "Повсякденність"
+  ],
+  "stats": {
+    "views": 0,
+    "likes": 0
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Глава 1 — Три йогурти",
+      "image": "/images/webtoons/anton-vaibkoder/chapters/1.jpg"
+    }
+  ]
+}

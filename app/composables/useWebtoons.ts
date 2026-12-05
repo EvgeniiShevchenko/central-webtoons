@@ -1,7 +1,8 @@
+import antonVaibkoder from "@/data/content/webtoons/anton-vaibkoder.json";
 import otruynyySvit from "@/data/content/webtoons/otruynyy-svit.json";
 import prygodyKotaSheldona from "@/data/content/webtoons/prygody-kota-sheldona.json";
 
-const webtoons = [prygodyKotaSheldona, otruynyySvit];
+const webtoons = [prygodyKotaSheldona, otruynyySvit, antonVaibkoder];
 
 export function useWebtoons() {
   function getWebtoons() {
