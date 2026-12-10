@@ -1,0 +1,783 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Central Webtoons Content API",
+    "version": "1.1.0",
+    "contact": {
+      "name": "Central Webtoons"
+    }
+  },
+  "paths": {
+    "/v1/series": {
+      "get": {
+        "operationId": "listSeries",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/pageSize"
+          },
+          {
+            "$ref": "#/components/parameters/sort"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Published content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeriesList"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown public resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid list parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/series/{seriesId}": {
+      "get": {
+        "operationId": "getSeries",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/seriesId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Published content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeriesDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown public resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/series/{seriesId}/episodes": {
+      "get": {
+        "operationId": "listSeriesEpisodes",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/seriesId"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/pageSize"
+          },
+          {
+            "$ref": "#/components/parameters/sort"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Published content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EpisodeList"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown public resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid list parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/episodes/{episodeId}": {
+      "get": {
+        "operationId": "getEpisode",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/episodeId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Published content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EpisodeDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown public resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/episodes/{episodeId}/pages": {
+      "get": {
+        "operationId": "listEpisodePages",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/episodeId"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/pageSize"
+          },
+          {
+            "$ref": "#/components/parameters/sort"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Published content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EpisodePageList"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown public resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid list parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/episodes/latest": {
+      "get": {
+        "operationId": "listLatestEpisodes",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/pageSize"
+          },
+          {
+            "$ref": "#/components/parameters/sort"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Published content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EpisodeList"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown public resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid list parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/categories": {
+      "get": {
+        "operationId": "listCategories",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/pageSize"
+          },
+          {
+            "$ref": "#/components/parameters/sort"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Published content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryList"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown public resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid list parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/releases/latest": {
+      "get": {
+        "operationId": "listLatestReleases",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/pageSize"
+          },
+          {
+            "$ref": "#/components/parameters/sort"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Published content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EpisodeList"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown public resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid list parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Shared release-feed alias for /v1/episodes/latest."
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "page": {
+        "name": "page",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        }
+      },
+      "pageSize": {
+        "name": "pageSize",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+        }
+      },
+      "sort": {
+        "name": "sort",
+        "in": "query",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "latest",
+            "title"
+          ],
+          "default": "latest"
+        }
+      },
+      "seriesId": {
+        "name": "seriesId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "episodeId": {
+        "name": "episodeId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "schemas": {
+      "PublicURL": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https://central-webtoons\\.pages\\.dev/"
+      },
+      "PublicationDate": {
+        "oneOf": [
+          {
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "Series": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "coverUrl",
+          "bannerUrl",
+          "thumbnailUrl",
+          "readingUrl",
+          "publishedAt",
+          "publicationStatus",
+          "slug",
+          "description",
+          "genres",
+          "episodeCount",
+          "ageRating"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "coverUrl": {
+            "$ref": "#/components/schemas/PublicURL"
+          },
+          "bannerUrl": {
+            "$ref": "#/components/schemas/PublicURL"
+          },
+          "thumbnailUrl": {
+            "$ref": "#/components/schemas/PublicURL"
+          },
+          "readingUrl": {
+            "$ref": "#/components/schemas/PublicURL"
+          },
+          "publishedAt": {
+            "$ref": "#/components/schemas/PublicationDate"
+          },
+          "publicationStatus": {
+            "const": "published"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "genres": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "episodeCount": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "ageRating": {
+            "type": "string"
+          }
+        }
+      },
+      "Episode": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "coverUrl",
+          "bannerUrl",
+          "thumbnailUrl",
+          "readingUrl",
+          "publishedAt",
+          "publicationStatus",
+          "seriesId",
+          "number"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "coverUrl": {
+            "$ref": "#/components/schemas/PublicURL"
+          },
+          "bannerUrl": {
+            "$ref": "#/components/schemas/PublicURL"
+          },
+          "thumbnailUrl": {
+            "$ref": "#/components/schemas/PublicURL"
+          },
+          "readingUrl": {
+            "$ref": "#/components/schemas/PublicURL"
+          },
+          "publishedAt": {
+            "$ref": "#/components/schemas/PublicationDate"
+          },
+          "publicationStatus": {
+            "const": "published"
+          },
+          "seriesId": {
+            "type": "string"
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "EpisodePage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "episodeId",
+          "number",
+          "title",
+          "imageUrl",
+          "publishedAt",
+          "publicationStatus"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "episodeId": {
+            "type": "string"
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "imageUrl": {
+            "$ref": "#/components/schemas/PublicURL"
+          },
+          "publishedAt": {
+            "$ref": "#/components/schemas/PublicationDate"
+          },
+          "publicationStatus": {
+            "const": "published"
+          }
+        }
+      },
+      "Category": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "seriesCount",
+          "publishedAt",
+          "publicationStatus"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "seriesCount": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "publishedAt": {
+            "$ref": "#/components/schemas/PublicationDate"
+          },
+          "publicationStatus": {
+            "const": "published"
+          }
+        }
+      },
+      "Pagination": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "page",
+          "pageSize",
+          "total"
+        ],
+        "properties": {
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "SeriesList": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "items",
+          "pagination"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Series"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        }
+      },
+      "SeriesDetail": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "item"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": 1
+          },
+          "item": {
+            "$ref": "#/components/schemas/Series"
+          }
+        }
+      },
+      "EpisodeList": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "items",
+          "pagination"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Episode"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        }
+      },
+      "EpisodeDetail": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "item"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": 1
+          },
+          "item": {
+            "$ref": "#/components/schemas/Episode"
+          }
+        }
+      },
+      "EpisodePageList": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "items",
+          "pagination"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EpisodePage"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        }
+      },
+      "CategoryList": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "items",
+          "pagination"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        }
+      }
+    }
+  }
+}

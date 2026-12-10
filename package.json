@@ -9,7 +9,8 @@
     "preview": "nuxt preview",
     "test": "vitest run",
     "postinstall": "nuxt prepare",
-    "optimize-images": "find ./public/images/webtoons -name '*.png' -exec sh -c 'cwebp -q 85 \"$1\" -o \"${1%.png}.webp\"' _ {} \\;"
+    "optimize-images": "find ./public/images/webtoons -name '*.png' -exec sh -c 'cwebp -q 85 \"$1\" -o \"${1%.png}.webp\"' _ {} \\;",
+    "export:content": "node scripts/export-content.ts"
   },
   "dependencies": {
     "@nuxtjs/tailwindcss": "6.14.0",
