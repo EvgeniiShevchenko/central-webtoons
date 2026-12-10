@@ -21,6 +21,11 @@
       "id": 1,
       "title": "Глава 1 — Три йогурти",
       "image": "/images/webtoons/anton-vaibkoder/chapters/1.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Глава 2 — Каструля не відповідає",
+      "image": "/images/webtoons/anton-vaibkoder/chapters/2.jpg"
     }
   ]
 }
