@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "items": {
+    "prygody-kota-sheldona": {
+      "small": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/prygody-kota-sheldona/small.webp",
+        "width": 128,
+        "height": 171,
+        "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "mid": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/prygody-kota-sheldona/mid.webp",
+        "width": 512,
+        "height": 683,
+        "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "big": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/prygody-kota-sheldona/big.webp",
+        "width": 1024,
+        "height": 1365,
+        "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "banner": {
+        "desktop": {
+          "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/prygody-kota-sheldona/banner-desktop.webp",
+          "width": 1920,
+          "height": 480,
+          "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+          "focalPoint": {
+            "x": 0.75,
+            "y": 0.5
+          }
+        },
+        "mobile": {
+          "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/prygody-kota-sheldona/banner-mobile.webp",
+          "width": 768,
+          "height": 960,
+          "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+          "focalPoint": {
+            "x": 0.73,
+            "y": 0.5
+          }
+        }
+      }
+    },
+    "prygody-kota-sheldona-1": {
+      "small": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/prygody-kota-sheldona-1/small.webp",
+        "width": 128,
+        "height": 171,
+        "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "mid": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/prygody-kota-sheldona-1/mid.webp",
+        "width": 512,
+        "height": 683,
+        "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "big": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/prygody-kota-sheldona-1/big.webp",
+        "width": 1024,
+        "height": 1365,
+        "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "banner": {
+        "desktop": {
+          "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/prygody-kota-sheldona-1/banner-desktop.webp",
+          "width": 1920,
+          "height": 480,
+          "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+          "focalPoint": {
+            "x": 0.75,
+            "y": 0.5
+          }
+        },
+        "mobile": {
+          "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/prygody-kota-sheldona-1/banner-mobile.webp",
+          "width": 768,
+          "height": 960,
+          "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+          "focalPoint": {
+            "x": 0.73,
+            "y": 0.5
+          }
+        }
+      }
+    },
+    "prygody-kota-sheldona-2": {
+      "small": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/prygody-kota-sheldona-2/small.webp",
+        "width": 128,
+        "height": 171,
+        "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "mid": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/prygody-kota-sheldona-2/mid.webp",
+        "width": 512,
+        "height": 683,
+        "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "big": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/prygody-kota-sheldona-2/big.webp",
+        "width": 1024,
+        "height": 1365,
+        "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "banner": {
+        "desktop": {
+          "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/prygody-kota-sheldona-2/banner-desktop.webp",
+          "width": 1920,
+          "height": 480,
+          "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+          "focalPoint": {
+            "x": 0.75,
+            "y": 0.5
+          }
+        },
+        "mobile": {
+          "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/prygody-kota-sheldona-2/banner-mobile.webp",
+          "width": 768,
+          "height": 960,
+          "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+          "focalPoint": {
+            "x": 0.73,
+            "y": 0.5
+          }
+        }
+      }
+    },
+    "prygody-kota-sheldona-3": {
+      "small": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/prygody-kota-sheldona-3/small.webp",
+        "width": 128,
+        "height": 171,
+        "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "mid": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/prygody-kota-sheldona-3/mid.webp",
+        "width": 512,
+        "height": 683,
+        "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "big": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/prygody-kota-sheldona-3/big.webp",
+        "width": 1024,
+        "height": 1365,
+        "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "banner": {
+        "desktop": {
+          "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/prygody-kota-sheldona-3/banner-desktop.webp",
+          "width": 1920,
+          "height": 480,
+          "alt": "Шелдон серед соняхів і синьо-жовтих прапорів",
+          "focalPoint": {
+            "x": 0.75,
+            "y": 0.5
+          }
+        },
+        "mobile": {
+          "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/prygody-kota-sheldona-3/banner-mobile.webp",
+          "width": 768,
+          "height": 960,
+          "alt": "Шелдон серед соняхів і синьо-жовтих прапорів",
+          "focalPoint": {
+            "x": 0.73,
+            "y": 0.5
+          }
+        }
+      }
+    },
+    "anton-vaibkoder": {
+      "small": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/anton-vaibkoder/small.webp",
+        "width": 128,
+        "height": 120,
+        "alt": "Антон усміхається на тлі кольорових спалахів",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "mid": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/anton-vaibkoder/mid.webp",
+        "width": 512,
+        "height": 479,
+        "alt": "Антон усміхається на тлі кольорових спалахів",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "big": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/anton-vaibkoder/big.webp",
+        "width": 1024,
+        "height": 957,
+        "alt": "Антон усміхається на тлі кольорових спалахів",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "banner": {
+        "desktop": {
+          "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/anton-vaibkoder/banner-desktop.webp",
+          "width": 1920,
+          "height": 480,
+          "alt": "Антон усміхається на тлі кольорових спалахів",
+          "focalPoint": {
+            "x": 0.75,
+            "y": 0.5
+          }
+        },
+        "mobile": {
+          "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/anton-vaibkoder/banner-mobile.webp",
+          "width": 768,
+          "height": 960,
+          "alt": "Антон усміхається на тлі кольорових спалахів",
+          "focalPoint": {
+            "x": 0.73,
+            "y": 0.5
+          }
+        }
+      }
+    },
+    "anton-vaibkoder-1": {
+      "small": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/anton-vaibkoder-1/small.webp",
+        "width": 128,
+        "height": 120,
+        "alt": "Антон усміхається на тлі кольорових спалахів",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "mid": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/anton-vaibkoder-1/mid.webp",
+        "width": 512,
+        "height": 479,
+        "alt": "Антон усміхається на тлі кольорових спалахів",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "big": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/anton-vaibkoder-1/big.webp",
+        "width": 1024,
+        "height": 957,
+        "alt": "Антон усміхається на тлі кольорових спалахів",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "banner": {
+        "desktop": {
+          "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/anton-vaibkoder-1/banner-desktop.webp",
+          "width": 1920,
+          "height": 480,
+          "alt": "Антон усміхається на тлі кольорових спалахів",
+          "focalPoint": {
+            "x": 0.75,
+            "y": 0.5
+          }
+        },
+        "mobile": {
+          "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/anton-vaibkoder-1/banner-mobile.webp",
+          "width": 768,
+          "height": 960,
+          "alt": "Антон усміхається на тлі кольорових спалахів",
+          "focalPoint": {
+            "x": 0.73,
+            "y": 0.5
+          }
+        }
+      }
+    },
+    "otruynyy-svit": {
+      "small": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/otruynyy-svit/small.webp",
+        "width": 108,
+        "height": 192,
+        "alt": "Зелена планета на тлі фіолетового космосу",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "mid": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/otruynyy-svit/mid.webp",
+        "width": 432,
+        "height": 768,
+        "alt": "Зелена планета на тлі фіолетового космосу",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "big": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/otruynyy-svit/big.webp",
+        "width": 864,
+        "height": 1536,
+        "alt": "Зелена планета на тлі фіолетового космосу",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "banner": {
+        "desktop": {
+          "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/otruynyy-svit/banner-desktop.webp",
+          "width": 1920,
+          "height": 480,
+          "alt": "Зелена планета на тлі фіолетового космосу",
+          "focalPoint": {
+            "x": 0.75,
+            "y": 0.5
+          }
+        },
+        "mobile": {
+          "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/otruynyy-svit/banner-mobile.webp",
+          "width": 768,
+          "height": 960,
+          "alt": "Зелена планета на тлі фіолетового космосу",
+          "focalPoint": {
+            "x": 0.73,
+            "y": 0.5
+          }
+        }
+      }
+    },
+    "otruynyy-svit-1": {
+      "small": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/otruynyy-svit-1/small.webp",
+        "width": 108,
+        "height": 192,
+        "alt": "Зелена планета на тлі фіолетового космосу",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "mid": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/otruynyy-svit-1/mid.webp",
+        "width": 432,
+        "height": 768,
+        "alt": "Зелена планета на тлі фіолетового космосу",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "big": {
+        "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/otruynyy-svit-1/big.webp",
+        "width": 864,
+        "height": 1536,
+        "alt": "Зелена планета на тлі фіолетового космосу",
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "banner": {
+        "desktop": {
+          "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/otruynyy-svit-1/banner-desktop.webp",
+          "width": 1920,
+          "height": 480,
+          "alt": "Зелена планета на тлі фіолетового космосу",
+          "focalPoint": {
+            "x": 0.75,
+            "y": 0.5
+          }
+        },
+        "mobile": {
+          "url": "https://central-webtoons.pages.dev/images/content-assets/webtoon/otruynyy-svit-1/banner-mobile.webp",
+          "width": 768,
+          "height": 960,
+          "alt": "Зелена планета на тлі фіолетового космосу",
+          "focalPoint": {
+            "x": 0.73,
+            "y": 0.5
+          }
+        }
+      }
+    }
+  }
+}

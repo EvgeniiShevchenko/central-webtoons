@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "module": "webtoon",
+  "origin": "https://central-webtoons.pages.dev",
+  "items": [
+    {
+      "id": "prygody-kota-sheldona",
+      "master": "images/webtoons/prygody-kota-sheldona/banner.webp",
+      "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+      "palette": {
+        "ground": "#1d2c25",
+        "accent": "#9b7645"
+      },
+      "desktopCrop": [
+        0.03,
+        0.22,
+        0.985,
+        0.89
+      ],
+      "mobileCrop": [
+        0.04,
+        0.09,
+        0.99,
+        0.91
+      ],
+      "desktopAnchor": [
+        0.52,
+        0.62
+      ],
+      "mobileAnchor": [
+        0.56,
+        0.54
+      ]
+    },
+    {
+      "id": "prygody-kota-sheldona-1",
+      "master": "images/webtoons/prygody-kota-sheldona/banner.webp",
+      "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+      "palette": {
+        "ground": "#1d2c25",
+        "accent": "#9b7645"
+      },
+      "desktopCrop": [
+        0.03,
+        0.22,
+        0.985,
+        0.89
+      ],
+      "mobileCrop": [
+        0.04,
+        0.09,
+        0.99,
+        0.91
+      ],
+      "desktopAnchor": [
+        0.52,
+        0.62
+      ],
+      "mobileAnchor": [
+        0.56,
+        0.54
+      ]
+    },
+    {
+      "id": "prygody-kota-sheldona-2",
+      "master": "images/webtoons/prygody-kota-sheldona/banner.webp",
+      "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+      "palette": {
+        "ground": "#1d2c25",
+        "accent": "#9b7645"
+      },
+      "desktopCrop": [
+        0.03,
+        0.22,
+        0.985,
+        0.89
+      ],
+      "mobileCrop": [
+        0.04,
+        0.09,
+        0.99,
+        0.91
+      ],
+      "desktopAnchor": [
+        0.52,
+        0.62
+      ],
+      "mobileAnchor": [
+        0.56,
+        0.54
+      ]
+    },
+    {
+      "id": "prygody-kota-sheldona-3",
+      "master": "images/webtoons/prygody-kota-sheldona/banner.webp",
+      "alt": "Шелдон у кошику біля вікна, за яким осіннє світло",
+      "palette": {
+        "ground": "#1d2c25",
+        "accent": "#9b7645"
+      },
+      "desktopCrop": [
+        0.02,
+        0.1,
+        0.98,
+        0.86
+      ],
+      "mobileCrop": [
+        0.04,
+        0.03,
+        0.97,
+        0.94
+      ],
+      "desktopAnchor": [
+        0.53,
+        0.53
+      ],
+      "mobileAnchor": [
+        0.52,
+        0.51
+      ],
+      "art": "images/webtoons/prygody-kota-sheldona/chapters/3.jpg",
+      "artCrop": [
+        0,
+        0.34811497905532285,
+        1,
+        0.4152823920265781
+      ],
+      "bannerAlt": "Шелдон серед соняхів і синьо-жовтих прапорів"
+    },
+    {
+      "id": "anton-vaibkoder",
+      "master": "images/webtoons/anton-vaibkoder/banner.webp",
+      "coverTrimLeft": 48,
+      "alt": "Антон усміхається на тлі кольорових спалахів",
+      "palette": {
+        "ground": "#2f201a",
+        "accent": "#ba7746"
+      },
+      "desktopCrop": [
+        0.065,
+        0.07,
+        0.985,
+        0.91
+      ],
+      "mobileCrop": [
+        0.1,
+        0.035,
+        0.96,
+        0.94
+      ],
+      "desktopAnchor": [
+        0.55,
+        0.47
+      ],
+      "mobileAnchor": [
+        0.61,
+        0.49
+      ]
+    },
+    {
+      "id": "anton-vaibkoder-1",
+      "master": "images/webtoons/anton-vaibkoder/banner.webp",
+      "coverTrimLeft": 48,
+      "alt": "Антон усміхається на тлі кольорових спалахів",
+      "palette": {
+        "ground": "#2f201a",
+        "accent": "#ba7746"
+      },
+      "desktopCrop": [
+        0.065,
+        0.07,
+        0.985,
+        0.91
+      ],
+      "mobileCrop": [
+        0.1,
+        0.035,
+        0.96,
+        0.94
+      ],
+      "desktopAnchor": [
+        0.55,
+        0.47
+      ],
+      "mobileAnchor": [
+        0.61,
+        0.49
+      ]
+    },
+    {
+      "id": "otruynyy-svit",
+      "master": "images/webtoons/otruynyy-svit/banner.webp",
+      "alt": "Зелена планета на тлі фіолетового космосу",
+      "palette": {
+        "ground": "#19252b",
+        "accent": "#647c59"
+      },
+      "desktopCrop": [
+        0.025,
+        0.055,
+        0.99,
+        0.73
+      ],
+      "mobileCrop": [
+        0.03,
+        0.055,
+        0.97,
+        0.91
+      ],
+      "desktopAnchor": [
+        0.44,
+        0.36
+      ],
+      "mobileAnchor": [
+        0.57,
+        0.38
+      ]
+    },
+    {
+      "id": "otruynyy-svit-1",
+      "master": "images/webtoons/otruynyy-svit/banner.webp",
+      "alt": "Зелена планета на тлі фіолетового космосу",
+      "palette": {
+        "ground": "#19252b",
+        "accent": "#647c59"
+      },
+      "desktopCrop": [
+        0.025,
+        0.055,
+        0.99,
+        0.73
+      ],
+      "mobileCrop": [
+        0.03,
+        0.055,
+        0.97,
+        0.91
+      ],
+      "desktopAnchor": [
+        0.44,
+        0.36
+      ],
+      "mobileAnchor": [
+        0.57,
+        0.38
+      ]
+    }
+  ]
+}

@@ -1,3 +1,31 @@
+export interface ImageAsset {
+  url: string;
+  width: number;
+  height: number;
+  alt: string;
+  /** Fraction of intrinsic width/height, measured from top left. */
+  focalPoint?: { x: number; y: number };
+}
+
+export interface ContentImages {
+  small: ImageAsset;
+  mid: ImageAsset;
+  big: ImageAsset;
+  banner: { desktop: ImageAsset; mobile: ImageAsset };
+}
+
+interface Publication {
+  images?: ContentImages;
+  id: string;
+  title: string;
+  coverUrl: string;
+  bannerUrl: string;
+  thumbnailUrl: string;
+  readingUrl: string;
+  publishedAt: string | null;
+  publicationStatus: "published";
+}
+
 export interface Series extends Publication {
   slug: string;
   description: string;

@@ -1,3 +1,5 @@
+import manifest from "./content-images.json" with { type: "json" };
+import { imagesFor } from "./images.ts";
 import { publicResources } from "./resources.ts";
 import { webtoons } from "../../app/data/content/webtoons.ts";
 import publications from "./publications.json" with { type: "json" };
@@ -9,7 +11,7 @@ type SourceSeries = Omit<(typeof webtoons)[number], "chapters"> & {
   chapters: { id: number; title: string; image: string; publishedAt?: string }[];
 };
 
-export function buildCatalog(sources: SourceSeries[], evidence: typeof publications) {
+export function buildCatalog(sources: SourceSeries[], evidence: typeof publications, imageManifest: unknown = manifest) {
   const dates = new Map(evidence.map(({ reader, publishedAt }) => [reader, publishedAt]));
   const series: Series[] = [];
   const episodes: Episode[] = [];
@@ -24,7 +26,8 @@ export function buildCatalog(sources: SourceSeries[], evidence: typeof publicati
 
     const seriesUrl = `${origin}/webtoons/${slug}`;
     const coverUrl = origin + source.cover;
-    const artwork = { coverUrl, bannerUrl: coverUrl, thumbnailUrl: coverUrl };
+    const seriesImages = imagesFor(imageManifest, slug);
+    const artwork = { ...(seriesImages ? { images: seriesImages } : {}), coverUrl, bannerUrl: coverUrl, thumbnailUrl: coverUrl };
     const publicEpisodes: Episode[] = [];
 
     for (const chapter of source.chapters) {
@@ -35,9 +38,10 @@ export function buildCatalog(sources: SourceSeries[], evidence: typeof publicati
       if (chapter.image !== `${imageDir}/chapters/${chapter.id}.jpg`) continue;
 
       const episodeId = `${slug}-${chapter.id}`;
+      const episodeImages = imagesFor(imageManifest, episodeId);
       publicEpisodes.push({
         id: episodeId, seriesId: slug, number: chapter.id, title: chapter.title,
-        ...artwork, readingUrl, publishedAt, publicationStatus: "published",
+        ...artwork, ...(episodeImages ? { images: episodeImages } : {}), readingUrl, publishedAt, publicationStatus: "published",
       });
       pages.push({
         id: `${episodeId}-1`, episodeId, number: 1, title: chapter.title,
