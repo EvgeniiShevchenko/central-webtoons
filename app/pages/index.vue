@@ -3,9 +3,9 @@ import TheHeader from "@/components/layouts/TheHeader.vue";
 import TheFooter from "@/components/layouts/TheFooter.vue";
 import BaseLabel from "@/components/base/BaseLabel.vue";
 
-const { getWebtoons } = useWebtoons();
+const { getWebtoons, getCover } = useWebtoons();
 
-const webtoons = getWebtoons();
+const webtoons = getWebtoons().map(item => ({ ...item, galleryCover: getCover(item.slug, "mid") }));
 </script>
 
 <template>
@@ -28,9 +28,9 @@ const webtoons = getWebtoons();
         >
           <div class="relative">
             <img
-              :src="webtoon.cover"
-              :alt="webtoon.title"
-              class="aspect-[3/4] w-full object-cover transition duration-300 group-hover:scale-105"
+              :src="webtoon.galleryCover?.url ?? webtoon.cover"
+              :alt="webtoon.galleryCover?.alt ?? webtoon.title"
+              class="block aspect-[3/4] w-full object-contain"
             />
 
             <BaseLabel

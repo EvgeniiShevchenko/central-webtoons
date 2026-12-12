@@ -1,4 +1,12 @@
 import { webtoons } from "@/data/content/webtoons";
+import coverManifest from "#shared/content/content-images.json";
+
+function getCover(slug: string, variant: "mid" | "big") {
+  const id = slug as keyof typeof coverManifest.items;
+  if (!Object.hasOwn(coverManifest.items, id)) return;
+  const asset = coverManifest.items[id][variant];
+  return { ...asset, url: new URL(asset.url).pathname };
+}
 
 export function useWebtoons() {
   function getWebtoons() {
@@ -23,5 +31,6 @@ export function useWebtoons() {
     getWebtoons,
     getWebtoon,
     getChapter,
+    getCover,
   };
 }

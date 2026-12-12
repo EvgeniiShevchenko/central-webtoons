@@ -1,9 +1,11 @@
 <script setup lang="ts">
 const route = useRoute();
 
-const { getWebtoon } = useWebtoons();
+const { getWebtoon, getCover } = useWebtoons();
 
 const webtoon = computed(() => getWebtoon(route.params.slug as string));
+
+const cover = computed(() => getCover(webtoon.value?.slug ?? "", "big"));
 
 if (!webtoon.value) {
   throw createError({
@@ -25,9 +27,11 @@ if (!webtoon.value) {
       </NuxtLink>
 
       <img
-        :src="webtoon!.cover"
-        :alt="webtoon!.title"
-        class="mb-6 w-full rounded-2xl"
+        :src="cover?.url ?? webtoon!.cover"
+        :alt="cover?.alt ?? webtoon!.title"
+        :width="cover?.width"
+        :height="cover?.height"
+        class="mb-6 h-auto w-full rounded-2xl"
       />
 
       <h1 class="text-3xl font-bold">
