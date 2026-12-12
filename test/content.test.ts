@@ -1,7 +1,6 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { webtoons } from "../app/data/content/webtoons.ts";
-import publications from "../shared/content/publications.json" with { type: "json" };
 import { buildCatalog, catalog } from "../shared/content/catalog.ts";
 import { readContent } from "../shared/content/api.ts";
 import contract from "../docs/content-api-v1.json" with { type: "json" };
@@ -15,22 +14,21 @@ const sheldon = "prygody-kota-sheldona";
 const chapter = sheldon + "-3";
 
 describe("publication evidence", () => {
-  it("requires a positive match for the reader, date and asset path", () => {
+  it("excludes chapters without a public state or canonical asset path", () => {
     const sources = structuredClone(webtoons);
-    const series = sources[0]!;
-    series.chapters.push({ id: 99, image: "/draft.jpg", title: "Draft", publishedAt: "2026-08-23" });
+    const series = sources.find(row => row.slug === sheldon)!;
+    series.chapters.push({ id: 99, image: `/images/webtoons/${sheldon}/chapters/99.jpg`, title: "Draft", publishedAt: null, publicationStatus: "draft" });
     series.chapters[0]!.image = "//other.invalid/private.jpg";
-    const evidence = publications.filter(row => !row.reader.includes("/anton-vaibkoder/"));
-    const built = buildCatalog(sources, evidence);
-    expect(built.episodes.map(e => e.id).sort()).toEqual(["otruynyy-svit-1", sheldon + "-2", chapter].sort());
+    const built = buildCatalog(sources);
+    expect(built.episodes.map(e => e.id)).not.toContain(sheldon + "-99");
+    expect(built.episodes.map(e => e.id)).not.toContain(sheldon + "-1");
     expect(built.series.find(s => s.id === sheldon)?.episodeCount).toBe(2);
-    expect(built.pages).toHaveLength(3);
-    expect(buildCatalog(webtoons, [{ reader: publications[0]!.reader, publishedAt: "2010-01-01" }]).episodes).toEqual([]);
-    expect(buildCatalog(sources, [])).toEqual({ series: [], episodes: [], pages: [] });
+    expect(built.pages).toHaveLength(5);
+    expect(buildCatalog([])).toEqual({ series: [], episodes: [], pages: [] });
   });
 
   it("publishes only matching local assets and retains the original age ratings", () => {
-    expect(catalog.episodes).toHaveLength(5);
+    expect(catalog.episodes).toHaveLength(6);
     expect(catalog.series).toHaveLength(3);
     expect(catalog.series.filter(s => s.ageRating === "16+").map(s => s.slug).sort())
       .toEqual(["anton-vaibkoder", "otruynyy-svit"]);
@@ -78,15 +76,35 @@ describe("Content API v1", () => {
     expect(list("/v1/releases/latest")).toEqual(list("/v1/episodes/latest"));
   });
 
-  it("sorts before slicing, puts undated Anton last, and retains the total on empty pages", () => {
+  it("serves the published second Anton chapter in the series, detail and pages", () => {
+    const seriesId = "anton-vaibkoder";
+    const id = seriesId + "-2";
+    const reader = `https://central-webtoons.pages.dev/webtoons/${seriesId}/chapter/2`;
+    expect(readContent(`/v1/series/${seriesId}`)).toMatchObject({
+      item: { episodeCount: 2, ageRating: "16+" },
+    });
+    expect(list(`/v1/series/${seriesId}/episodes`).items.map(row => row.id))
+      .toEqual([seriesId + "-1", id]);
+    expect(readContent(`/v1/episodes/${id}`)).toMatchObject({
+      item: { id, seriesId, number: 2, readingUrl: reader, publishedAt: null, publicationStatus: "published" },
+    });
+    expect(list(`/v1/episodes/${id}/pages`).items).toMatchObject([
+      { episodeId: id, number: 1, imageUrl: `https://central-webtoons.pages.dev/images/webtoons/${seriesId}/chapters/2.jpg` },
+    ]);
+  });
+
+  it("sorts before slicing, puts undated episodes last, and retains the total on empty pages", () => {
     const path = "/v1/episodes/latest";
     const all = list(path).items;
-    expect(all.at(-1)).toMatchObject({ id: "anton-vaibkoder-1", publishedAt: null });
+    expect(all.slice(-2).map(({ id, publishedAt }) => ({ id, publishedAt }))).toEqual([
+      { id: "anton-vaibkoder-1", publishedAt: null },
+      { id: "anton-vaibkoder-2", publishedAt: null },
+    ]);
     expect(list(path, "page=2&pageSize=2")).toEqual({
-      schemaVersion: 1, items: all.slice(2, 4), pagination: { page: 2, pageSize: 2, total: 5 },
+      schemaVersion: 1, items: all.slice(2, 4), pagination: { page: 2, pageSize: 2, total: 6 },
     });
     expect(list(path, "page=4&pageSize=2")).toEqual({
-      schemaVersion: 1, items: [], pagination: { page: 4, pageSize: 2, total: 5 },
+      schemaVersion: 1, items: [], pagination: { page: 4, pageSize: 2, total: 6 },
     });
     const sorted = [...all].sort((a, b) => a.title.localeCompare(b.title, "uk", { numeric: true }));
     expect(list(path, "sort=title").items).toEqual(sorted);

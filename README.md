@@ -90,17 +90,13 @@ Central Webtoons owns the [OpenAPI contract](docs/content-api-v1.json) and [Type
 
 The shared `/v1/releases/latest` feed is an alias for `/v1/episodes/latest`. Lists accept `page` (default 1), `pageSize` (1–100, default 20), and `sort=latest` or `sort=title`. Latest sorts by descending publication date, with unknown dates last. Title uses Ukrainian collation. Out-of-range pages retain the total and return an empty list. Invalid or repeated list parameters return HTTP 400. Unknown IDs return HTTP 404.
 
-### Publication evidence
+### Single source of publication
 
-The [episode allowlist](shared/content/publications.json) records the five successful WEBTOON probes supplied in `proven-public.txt`. Each verified the deployed reader returned 200 with matching content, the chapter JPEG returned 200 as image/jpeg, and the banner returned 200 as image/webp. The API joins these records to the existing UI metadata by canonical reader URL, asset paths and publication date. New local chapters require their own matching public evidence. This allowlist controls the Content API, not the reader or static hosting. Keep private drafts and editable artwork outside the reader metadata and the published public directory. A verified episode supplies its existing full-height JPEG as one reader page. Cover, banner and thumbnail URLs all use the verified series artwork.
+Series and chapters are maintained in `app/data/content/webtoons/<slug>.json`. A new series JSON is picked up automatically. For each chapter there is one publish decision: set `publicationStatus` to `published` in its existing metadata and supply its canonical JPEG under `public/images/webtoons/<slug>/chapters/<id>.jpg`, plus the series `banner.webp`. Use a real past date for `publishedAt` if known; omit it or use null otherwise. Missing status means draft. A future-dated chapter is not published by the build; run a fresh build when it is due.
 
-| Public series | Verified chapters and publication dates | Age rating |
-| --- | --- | --- |
-| prygody-kota-sheldona | 1 · 2026-07-11, 2 · 2026-07-23, 3 · 2026-08-23 | 6+ |
-| otruynyy-svit | 1 · 2026-06-27 | 16+ |
-| anton-vaibkoder | 1 · date unknown | 16+ |
+Build, dev startup, tests, and the static exporter generate the same public catalog from those files. Both the reader and the versioned API use it. Do not edit the generated file or keep a separate API allowlist. Draft assets must stay outside `public/`; the generator fails if an unpublished chapter's canonical JPEG is in the public directory. Missing published assets, duplicate IDs, and invalid dates fail the build instead of shipping inconsistent data. No database, live crawl, or Python dependency is required for this step.
 
-Series and categories use the earliest known episode publication date among their members. Anton's existing reader carries a null date. Content URLs point to the public product origin recorded by the probes. The existing Nuxt readers and configured `/qr` redirect remain the entry points.
+The original full-height JPEG is still returned as one page. Series and categories use the earliest known public episode date. The existing Nuxt reader and `/qr` redirect remain unchanged.
 
 ### Static export
 
@@ -112,6 +108,6 @@ For a local HTTP check, run `npm run build`, then `NITRO_HOST=127.0.0.1 node .ou
 
 Series and episode payloads may include `images.small` (up to 128×192), `mid` (up to 512×768), `big` (up to 1024×1536) and independently composed `banner.desktop` / `banner.mobile`. Gallery sizes preserve the original art ratio without a blurred matte or cropping visible art. Banner direction is separate. Each asset includes the absolute publisher URL, intrinsic width and height, descriptive alt and optional normalized focal point (x/y from top-left). Old cover/banner/thumbnail fields and original reader images remain unchanged. A partial or invalid image set is omitted; old clients need no changes.
 
-Only the explicit editorial step `npm run content:images` prepares art for records selected by the existing publication evidence. For a new series, add its approved recipe to `shared/content/image-recipes.json`; a published chapter inherits approved series art direction unless it specifies its own recipe. Unpublished chapter recipes never enter the manifest. Visual input must be publisher-approved; section headings and calls to action remain HTML, not embedded in pixels.
+Only the explicit editorial step `npm run content:images` prepares art for records selected by the shared public catalog. For a new series, add its approved recipe to `shared/content/image-recipes.json`; a published chapter inherits approved series art direction unless it specifies its own recipe. Unpublished chapter recipes never enter the manifest. Visual input must be publisher-approved; section headings and calls to action remain HTML, not embedded in pixels.
 
 Normal build, generate and API export consume the reviewed checked-in variants and do not run Python. The optional editorial preparation step requires a Python interpreter with `scripts/content-images-requirements.txt` installed. Set `CONTENT_IMAGES_PYTHON` to that interpreter (e.g. a build venv). Generated files live beneath the publisher's `public/images/content-assets/webtoon/`. The static content export is an API package only; deploy assets alongside the reader at their published origin as a separate authorized release. Run `npm run test:content-publication` to add a temporary approved episode to an isolated copy and verify explicit image preparation followed by Node-only API export for all five WebP files and the new API entry. No publication or network is needed.

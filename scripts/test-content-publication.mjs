@@ -1,7 +1,7 @@
 // Adds unpublished/published test metadata only inside a throwaway producer copy.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { cp, mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -21,11 +21,14 @@ try {
   await cp(join(src,"public/images/webtoons",slug,"chapters","3.jpg"),join(pages,"104.jpg"));
   const input = `app/data/content/webtoons/${slug}.json`;
   const series = await load(input);
-  const date = "2027-01-01";
-  series.chapters.push({id:104, title:"Isolated release", image:`/images/webtoons/${slug}/chapters/104.jpg`, publishedAt:date},
+  for (const name of await readdir(join(root, "app/data/content/webtoons"))) {
+    if (name !== slug + ".json") await rm(join(root, "app/data/content/webtoons", name));
+  }
+  series.chapters = [];
+  const date = "2026-07-01";
+  series.chapters.push({id:104, title:"Isolated release", publicationStatus:"published", image:`/images/webtoons/${slug}/chapters/104.jpg`, publishedAt:date},
     {id:105, title:"Unpublished", image:`/images/webtoons/${slug}/chapters/105.jpg`, publishedAt:date});
   await save(input, series);
-  await save("shared/content/publications.json",[{reader:`https://central-webtoons.pages.dev/webtoons/${slug}/chapter/104`, publishedAt:date}]);
   await save("shared/content/content-images.json",{schemaVersion:1,items:{}});
   // Editorial preparation is explicit; ordinary feed export stays Node-only.
   execFileSync("npm",["run","content:images"],{cwd:root,stdio:"inherit",timeout:180000});

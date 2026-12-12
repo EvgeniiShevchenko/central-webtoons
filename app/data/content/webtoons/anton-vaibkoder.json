@@ -1,5 +1,6 @@
 {
   "slug": "anton-vaibkoder",
+  "displayOrder": 3,
   "title": "Вайбкодер Антон",
   "description": "Зазвичай Антон спокійний і привітний. Але досить одного зайвого йогурту в чеку, щоб звичайний похід у магазин перетворився на лекцію про ШІ.",
   "cover": "/images/webtoons/anton-vaibkoder/banner.webp",
@@ -19,11 +20,13 @@
   "chapters": [
     {
       "id": 1,
+      "publicationStatus": "published",
       "title": "Глава 1 — Три йогурти",
       "image": "/images/webtoons/anton-vaibkoder/chapters/1.jpg"
     },
     {
       "id": 2,
+      "publicationStatus": "published",
       "title": "Глава 2 — Каструля не відповідає",
       "image": "/images/webtoons/anton-vaibkoder/chapters/2.jpg"
     }

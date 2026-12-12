@@ -4,5 +4,6 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   typescript: { sharedTsConfig: { compilerOptions: { allowImportingTsExtensions: true } } },
   nitro: { typescript: { tsConfig: { compilerOptions: { allowImportingTsExtensions: true } } } },
+  routeRules: { "/v1/**": { headers: { "Access-Control-Allow-Origin": "*" } } },
   modules: ['@nuxtjs/tailwindcss']
 })

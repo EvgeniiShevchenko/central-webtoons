@@ -25,3 +25,6 @@ logs
 
 # Standalone public Content API export
 .content-export/
+
+# Generated public reader/API catalog
+/app/data/content/webtoons.generated.ts

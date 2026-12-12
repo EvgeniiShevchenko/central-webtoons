@@ -1,5 +1,6 @@
 {
     "slug": "prygody-kota-sheldona",
+    "displayOrder": 1,
     "title": "Пригоди кота Шелдона",
     "description": "Добрий комедійний вебтун про домашнього кота Шелдона, який досліджує великий світ, сповнений дивних запахів, нових знайомств і несподіваних пригод.",
     "cover": "/images/webtoons/prygody-kota-sheldona/banner.webp",
@@ -24,18 +25,21 @@
     "chapters": [
       {
         "id": 1,
+        "publicationStatus": "published",
         "title": "Глава 1 — Перший вихід на вулицю",
         "image": "/images/webtoons/prygody-kota-sheldona/chapters/1.jpg",
         "publishedAt": "2026-07-11"
       },
       {
         "id": 2,
+        "publicationStatus": "published",
         "title": "Глава 2 — Кава зі смаком пригод",
         "image": "/images/webtoons/prygody-kota-sheldona/chapters/2.jpg",
         "publishedAt": "2026-07-23"
       },
       {
         "id": 3,
+        "publicationStatus": "published",
         "title": "Глава 3 — День прапора",
         "image": "/images/webtoons/prygody-kota-sheldona/chapters/3.jpg",
         "publishedAt": "2026-08-23"

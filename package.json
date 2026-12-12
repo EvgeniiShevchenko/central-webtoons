@@ -3,16 +3,17 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "nuxt build",
-    "dev": "nuxt dev",
-    "generate": "nuxt generate",
+    "build": "node scripts/sync-webtoon-catalog.mjs && nuxt build",
+    "dev": "node scripts/sync-webtoon-catalog.mjs && nuxt dev",
+    "generate": "node scripts/sync-webtoon-catalog.mjs && nuxt generate",
     "preview": "nuxt preview",
-    "test": "vitest run",
-    "postinstall": "nuxt prepare",
+    "test": "node scripts/sync-webtoon-catalog.mjs && vitest run",
+    "postinstall": "node scripts/sync-webtoon-catalog.mjs && nuxt prepare",
     "optimize-images": "find ./public/images/webtoons -name '*.png' -exec sh -c 'cwebp -q 85 \"$1\" -o \"${1%.png}.webp\"' _ {} \\;",
     "export:content": "node scripts/export-content.ts",
     "content:images": "node scripts/prepare-content-images.ts",
-    "test:content-publication": "node scripts/test-content-publication.mjs"
+    "test:content-publication": "node scripts/test-content-publication.mjs",
+    "sync:content": "node scripts/sync-webtoon-catalog.mjs"
   },
   "dependencies": {
     "@nuxtjs/tailwindcss": "6.14.0",

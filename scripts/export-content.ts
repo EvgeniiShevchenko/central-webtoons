@@ -2,7 +2,8 @@ import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promise
 import { stripTypeScriptTypes } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { catalog } from "../shared/content/catalog.ts";
+await import("./sync-webtoon-catalog.mjs");
+const { catalog } = await import("../shared/content/catalog.ts");
 import { readContent, resources } from "../shared/content/api.ts";
 
 // This directory belongs to the exporter. Replace it as a unit so withdrawn pages disappear.

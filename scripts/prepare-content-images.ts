@@ -4,7 +4,8 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { catalog } from "../shared/content/catalog.ts";
+await import("./sync-webtoon-catalog.mjs");
+const { catalog } = await import("../shared/content/catalog.ts");
 import { imagesFor } from "../shared/content/images.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
